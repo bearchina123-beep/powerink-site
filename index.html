@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Ink Studio — Partner Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --bone: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --rust: #8b3a2a;
+    --smoke: #1e1e1e;
+    --muted: #6b6560;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--ink);
+    color: var(--bone);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 3rem;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+  }
+
+  .nav-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(139,58,42,0.08) 0%, transparent 60%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    max-width: 14ch;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    margin-top: 2.5rem;
+    font-size: 1.05rem;
+    color: rgba(245,240,232,0.65);
+    max-width: 44ch;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.6s forwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 3.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.8s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    padding: 1rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .hero-note {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 3rem;
+    left: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 1s ease 1.2s forwards;
+  }
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: var(--gold);
+    animation: expandLine 1.5s ease 1.5s both;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 3rem; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how {
+    border-top: 1px solid var(--border);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+    margin-top: 4rem;
+    border: 1px solid var(--border);
+  }
+
+  .how-card {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid var(--border);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .how-card:last-child { border-right: none; }
+  .how-card:hover { background: rgba(201,168,76,0.04); }
+
+  .how-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .how-card h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    color: var(--bone);
+  }
+
+  .how-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* ── CODE SHOWCASE ── */
+  .codes {
+    background: var(--smoke);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .codes-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .codes-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-bottom: 4rem;
+  }
+
+  .codes-desc {
+    font-size: 0.95rem;
+    color: rgba(245,240,232,0.65);
+    line-height: 1.9;
+  }
+
+  .code-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+
+  .code-card {
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    border-radius: 4px;
+    background: rgba(201,168,76,0.03);
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .code-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+
+  .code-hotel {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .code-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .code-discount {
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+    color: rgba(245,240,232,0.4);
+  }
+
+  .code-status {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #5cb85c;
+    background: rgba(92,184,92,0.1);
+    border: 1px solid rgba(92,184,92,0.2);
+    padding: 0.25rem 0.6rem;
+    border-radius: 100px;
+  }
+
+  /* ── EARNINGS ── */
+  .earnings {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .earnings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .calc-box {
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    border-radius: 4px;
+    background: rgba(201,168,76,0.03);
+  }
+
+  .calc-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .calc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    font-size: 0.9rem;
+  }
+  .calc-row:last-child { border-bottom: none; }
+
+  .calc-label { color: rgba(245,240,232,0.55); }
+  .calc-val { font-family: 'DM Mono', monospace; color: var(--bone); }
+  .calc-val.highlight {
+    color: var(--gold);
+    font-size: 1.2rem;
+  }
+
+  .slider-wrap {
+    margin-bottom: 2rem;
+  }
+  .slider-wrap label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  .slider-wrap label span { color: var(--gold); font-family: 'DM Mono', monospace; }
+  input[type=range] {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    outline: none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--gold);
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.3); }
+
+  .earning-list {
+    list-style: none;
+  }
+  .earning-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.6;
+  }
+  .earning-list li:last-child { border-bottom: none; }
+  .earning-icon {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    margin-top: 2px;
+  }
+
+  /* ── TRUST ── */
+  .trust {
+    background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%);
+    border-top: 1px solid var(--border);
+  }
+  .trust-inner { max-width: 1100px; margin: 0 auto; }
+
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+
+  .trust-card {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: border-color 0.3s;
+  }
+  .trust-card:hover { border-color: var(--gold); }
+
+  .trust-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .trust-card h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+    color: var(--bone);
+  }
+
+  .trust-card p {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* ── TRANSPARENCY DEMO ── */
+  .sheet-demo {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 3rem;
+  }
+
+  .sheet-header {
+    background: rgba(201,168,76,0.08);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .sheet-dot { width: 8px; height: 8px; border-radius: 50%; background: #5cb85c; animation: pulse 2s infinite; }
+
+  .sheet-table { width: 100%; border-collapse: collapse; }
+  .sheet-table th {
+    padding: 0.75rem 1.5rem;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,10,0.4);
+  }
+  .sheet-table td {
+    padding: 0.9rem 1.5rem;
+    font-size: 0.84rem;
+    border-bottom: 1px solid rgba(201,168,76,0.06);
+    color: rgba(245,240,232,0.75);
+  }
+  .sheet-table td:last-child { color: var(--gold); font-family: 'DM Mono', monospace; }
+  .sheet-table tr:last-child td { border-bottom: none; }
+  .sheet-table tr:hover td { background: rgba(201,168,76,0.03); }
+
+  /* ── CONTACT / CTA ── */
+  .contact {
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  .contact-inner { max-width: 640px; margin: 0 auto; }
+
+  .contact .section-title { margin-bottom: 1rem; }
+  .contact-sub {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    line-height: 1.8;
+  }
+
+  .contact-cards {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid var(--border);
+    padding: 0.9rem 1.5rem;
+    border-radius: 4px;
+    font-size: 0.88rem;
+    color: rgba(245,240,232,0.75);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-card:hover { border-color: var(--gold); color: var(--gold); }
+
+  .contact-legal {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.8;
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+    margin-top: 2rem;
+  }
+
+  /* ── PORTFOLIO GALLERY ── */
+  .portfolio {
+    border-top: 1px solid var(--border);
+  }
+  .portfolio-inner { max-width: 1100px; margin: 0 auto; }
+
+  .portfolio-desc {
+    font-size: 0.95rem;
+    color: rgba(245,240,232,0.55);
+    max-width: 50ch;
+    margin-top: 1rem;
+    margin-bottom: 3.5rem;
+    line-height: 1.8;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .portfolio-slot { display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .portfolio-img {
+    aspect-ratio: 3 / 4;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    background: var(--smoke);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .portfolio-slot:hover .portfolio-img {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+
+  .portfolio-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .placeholder-icon {
+    font-size: 2rem;
+    color: rgba(201,168,76,0.18);
+    line-height: 1;
+  }
+
+  .placeholder-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.25);
+  }
+
+  .placeholder-add {
+    width: 36px; height: 36px;
+    border: 1px dashed rgba(201,168,76,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    color: rgba(201,168,76,0.2);
+    margin-bottom: 0.25rem;
+  }
+
+  .portfolio-caption {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-left: 2px;
+  }
+
+  .portfolio-note {
+    margin-top: 2.5rem;
+    padding: 1.25rem 1.75rem;
+    border: 1px dashed rgba(201,168,76,0.2);
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    color: rgba(201,168,76,0.35);
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  }
+  @media (max-width: 480px) {
+    .portfolio-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 0.95rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes expandLine {
+    from { width: 0; }
+    to   { width: 40px; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1.25rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .codes-intro { grid-template-columns: 1fr; gap: 2rem; }
+    .earnings-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .trust-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .hero-scroll { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Power Ink Studio</div>
+  <div class="nav-tag">Partner Program</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-eyebrow">Khaosan Road · Bangkok · Est. 2010</p>
+  <h1 class="hero-title">Refer a Friend.<br><em>Earn</em> Every Time<br>They Get Inked.</h1>
+  <p class="hero-sub">Anyone can be a partner — hotel staff, tuk-tuk drivers, tour guides, or just someone who knows people. Share your personal code, earn 10% commission on every session your referral books.</p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">
+      <span>Get My Code</span>
+      <span>→</span>
+    </a>
+    <p class="hero-note">Free to join · No minimum referrals · Paid monthly</p>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>How it works</span>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="how fade-in">
+  <p class="section-label">The Process</p>
+  <h2 class="section-title">Simple for You.<br>Great for the People You Send.</h2>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="how-num">01</div>
+      <h3>You get your own personal code</h3>
+      <p>We create a code from your name — simple, memorable, yours alone. E.g. <strong style="color:var(--gold);font-family:'DM Mono',monospace">JOHN</strong> or <strong style="color:var(--gold);font-family:'DM Mono',monospace">NADIA</strong>. No app needed.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-num">02</div>
+      <h3>You tell people about us</h3>
+      <p>Whenever someone mentions wanting a tattoo on Khaosan Road, you recommend Power Ink Studio and share your code. That's it.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-num">03</div>
+      <h3>They use your code at the studio</h3>
+      <p>Your referral shows the code when they arrive and gets 5% off their session. No app, no QR, no friction — just say the word.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-num">04</div>
+      <h3>You earn commission</h3>
+      <p>Every session booked with your code earns you 10% — paid to you directly on the 1st of each month via PromptPay or cash.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CODE SHOWCASE -->
+<section id="codes" class="codes fade-in">
+  <div class="codes-inner">
+    <div class="codes-intro">
+      <div>
+        <p class="section-label">Partner Codes</p>
+        <h2 class="section-title">Your Name.<br>Your Code.</h2>
+      </div>
+      <p class="codes-desc">Every partner gets one personal code — based on their own name. It never changes, never expires, and never needs to be explained. Just share it naturally in conversation, the way you'd recommend anything to a friend.</p>
+    </div>
+    <div class="code-grid">
+      <div class="code-card">
+        <div class="code-hotel">John · Tour Guide</div>
+        <div class="code-value">JOHN</div>
+        <div class="code-discount">5% off for referrals · 10% commission</div>
+        <div class="code-status">● Active</div>
+      </div>
+      <div class="code-card">
+        <div class="code-hotel">Nadia · Hostel Staff</div>
+        <div class="code-value">NADIA</div>
+        <div class="code-discount">5% off for referrals · 10% commission</div>
+        <div class="code-status">● Active</div>
+      </div>
+      <div class="code-card">
+        <div class="code-hotel">Moo · Tuk-tuk Driver</div>
+        <div class="code-value">MOO</div>
+        <div class="code-discount">5% off for referrals · 10% commission</div>
+        <div class="code-status">● Active</div>
+      </div>
+      <div class="code-card" style="border-style: dashed; opacity: 0.5;">
+        <div class="code-hotel">Your Name · Your Role</div>
+        <div class="code-value" style="color: var(--muted);">YOU</div>
+        <div class="code-discount">5% off for referrals · 10% commission</div>
+        <div class="code-status" style="color: var(--muted); background: rgba(107,101,96,0.1); border-color: rgba(107,101,96,0.2);">○ Yours to claim</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EARNINGS CALCULATOR -->
+<section id="earnings" class="earnings fade-in">
+  <p class="section-label">Earnings Calculator</p>
+  <h2 class="section-title">See What You Could Earn</h2>
+  <div class="earnings-grid">
+    <div class="calc-box">
+      <p class="calc-title">Monthly Estimate</p>
+      <div class="slider-wrap">
+        <label>People referred per month <span id="guestCount">8</span></label>
+        <input type="range" id="guestSlider" min="1" max="30" value="8" oninput="updateCalc()">
+      </div>
+      <div class="slider-wrap">
+        <label>Avg. tattoo session (฿) <span id="avgPrice">3,000</span></label>
+        <input type="range" id="priceSlider" min="1000" max="8000" value="3000" step="500" oninput="updateCalc()">
+      </div>
+      <div class="calc-row">
+        <span class="calc-label">Monthly referrals</span>
+        <span class="calc-val" id="r-guests">8 people</span>
+      </div>
+      <div class="calc-row">
+        <span class="calc-label">Total revenue generated</span>
+        <span class="calc-val" id="r-revenue">฿24,000</span>
+      </div>
+      <div class="calc-row">
+        <span class="calc-label">Your 10% commission</span>
+        <span class="calc-val highlight" id="r-commission">฿2,400</span>
+      </div>
+      <div class="calc-row">
+        <span class="calc-label">Paid on</span>
+        <span class="calc-val">1st of each month</span>
+      </div>
+    </div>
+    <ul class="earning-list">
+      <li>
+        <div class="earning-icon">✦</div>
+        <div><strong style="color:var(--bone)">Zero upfront cost.</strong> No registration fee, no minimum referrals, no monthly target. You earn only when someone you referred actually gets tattooed.</div>
+      </li>
+      <li>
+        <div class="earning-icon">◎</div>
+        <div><strong style="color:var(--bone)">The people you refer get a deal too.</strong> 5% off their session — a real reason for them to choose us over any other studio on the road.</div>
+      </li>
+      <li>
+        <div class="earning-icon">⊡</div>
+        <div><strong style="color:var(--bone)">Paid directly to you.</strong> Commission goes straight to you — PromptPay or cash, whichever you prefer — on the 1st of every month.</div>
+      </li>
+      <li>
+        <div class="earning-icon">✕</div>
+        <div><strong style="color:var(--bone)">No strings attached.</strong> Walk away anytime. Just stop recommending. No paperwork, no notice required, no awkwardness.</div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- TRUST + TRANSPARENCY -->
+<section id="trust" class="trust fade-in">
+  <div class="trust-inner">
+    <p class="section-label">Transparency</p>
+    <h2 class="section-title">You'll Always Know<br>Exactly What You're Owed</h2>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-icon">📊</div>
+        <h3>Real-time tracking sheet</h3>
+        <p>Every booking made with your code is logged instantly in a shared Google Sheet. You have view access 24/7 — no need to ask us for updates.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">🧾</div>
+        <h3>Digital receipts for every session</h3>
+        <p>We issue a digital receipt for each tattoo session, clearly showing the full price, discount applied, and your partner code. You can verify any entry at any time.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">📅</div>
+        <h3>Fixed payment schedule</h3>
+        <p>Commission is transferred via PromptPay on the 1st of every month, with a full summary attached. No chasing, no guessing, no late payments.</p>
+      </div>
+    </div>
+
+    <!-- LIVE SHEET DEMO -->
+    <div class="sheet-demo fade-in">
+      <div class="sheet-header">
+        <div class="sheet-dot"></div>
+        Partner Earnings — Live View (Example)
+      </div>
+      <table class="sheet-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Code Used</th>
+            <th>Session Type</th>
+            <th>Session Price</th>
+            <th>Commission (10%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Jun 2</td><td style="color:var(--gold);font-family:'DM Mono',monospace">JOHN</td><td>Small custom design</td><td>฿2,500</td><td>฿250</td></tr>
+          <tr><td>Jun 5</td><td style="color:var(--gold);font-family:'DM Mono',monospace">JOHN</td><td>Sleeve continuation</td><td>฿4,000</td><td>฿400</td></tr>
+          <tr><td>Jun 9</td><td style="color:var(--gold);font-family:'DM Mono',monospace">JOHN</td><td>Flash design</td><td>฿1,800</td><td>฿180</td></tr>
+          <tr><td>Jun 14</td><td style="color:var(--gold);font-family:'DM Mono',monospace">JOHN</td><td>Full back piece (Day 1)</td><td>฿6,500</td><td>฿650</td></tr>
+          <tr>
+            <td colspan="4" style="text-align:right; color: var(--muted); font-size:0.8rem; padding-top:1.25rem">Total this month →</td>
+            <td style="color:var(--gold-light); font-size:1.05rem">฿1,480</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO GALLERY -->
+<section id="portfolio" class="portfolio fade-in">
+  <div class="portfolio-inner">
+    <p class="section-label">Our Work</p>
+    <h2 class="section-title">Ink That Speaks<br>for Itself</h2>
+    <p class="portfolio-desc">From delicate fine-line to bold traditional — every piece custom-designed for the person wearing it. Walk-ins welcome, appointments preferred.</p>
+    <div class="portfolio-grid">
+
+      <div class="portfolio-slot">
+        <div class="portfolio-img">
+          <div class="portfolio-placeholder">
+            <div class="placeholder-add">+</div>
+            <span class="placeholder-icon">✦</span>
+            <span class="placeholder-label">Fine Line</span>
+          </div>
+        </div>
+        <p class="portfolio-caption">Fine Line · Wrist</p>
+      </div>
+
+      <div class="portfolio-slot">
+        <div class="portfolio-img">
+          <div class="portfolio-placeholder">
+            <div class="placeholder-add">+</div>
+            <span class="placeholder-icon">◎</span>
+            <span class="placeholder-label">Traditional</span>
+          </div>
+        </div>
+        <p class="portfolio-caption">Traditional · Shoulder</p>
+      </div>
+
+      <div class="portfolio-slot">
+        <div class="portfolio-img">
+          <div class="portfolio-placeholder">
+            <div class="placeholder-add">+</div>
+            <span class="placeholder-icon">⬡</span>
+            <span class="placeholder-label">Geometric</span>
+          </div>
+        </div>
+        <p class="portfolio-caption">Geometric · Forearm</p>
+      </div>
+
+      <div class="portfolio-slot">
+        <div class="portfolio-img">
+          <div class="portfolio-placeholder">
+            <div class="placeholder-add">+</div>
+            <span class="placeholder-icon">⊞</span>
+            <span class="placeholder-label">Blackwork</span>
+          </div>
+        </div>
+        <p class="portfolio-caption">Blackwork · Back</p>
+      </div>
+
+      <div class="portfolio-slot">
+        <div class="portfolio-img">
+          <div class="portfolio-placeholder">
+            <div class="placeholder-add">+</div>
+            <span class="placeholder-icon">◆</span>
+            <span class="placeholder-label">Watercolour</span>
+          </div>
+        </div>
+        <p class="portfolio-caption">Watercolour · Ankle</p>
+      </div>
+
+      <div class="portfolio-slot">
+        <div class="portfolio-img">
+          <div class="portfolio-placeholder">
+            <div class="placeholder-add">+</div>
+            <span class="placeholder-icon">✕</span>
+            <span class="placeholder-label">Custom</span>
+          </div>
+        </div>
+        <p class="portfolio-caption">Custom Design · Chest</p>
+      </div>
+
+    </div>
+    <p class="portfolio-note">— Photo placeholders · Replace with your actual portfolio images —</p>
+  </div>
+</section>
+
+<!-- CONTACT CTA -->
+<section id="contact" class="contact fade-in">
+  <div class="contact-inner">
+    <p class="section-label">Get Started</p>
+    <h2 class="section-title">Want Your Own Code?</h2>
+    <p class="contact-sub">Drop by the studio for a quick chat, or reach out via LINE. We'll set up your personal code the same day — takes 5 minutes, no paperwork required.</p>
+    <div class="contact-cards">
+      <a href="https://line.me/ti/p/~powerinkstudio" class="contact-card">
+        <span>💬</span> LINE: @powerinkstudio
+      </a>
+      <a href="tel:+66812345678" class="contact-card">
+        <span>📞</span> +66 81 234 5678
+      </a>
+      <a href="#" class="contact-card">
+        <span>📍</span> 123 Khaosan Road, Bangkok
+      </a>
+    </div>
+    <div class="contact-legal">
+      Partnership terms are simple: 10% commission on all sessions booked with your personal code, paid directly to you monthly.<br>
+      5% discount applied to your referral's session price. No exclusivity. No minimum referrals. Either party may end the arrangement at any time.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Power Ink Studio</div>
+  <div>Khaosan Road, Bangkok · powerinkstudio.com</div>
+  <div>© 2025 Power Ink Studio. All rights reserved.</div>
+</footer>
+
+<script>
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Calculator
+  function updateCalc() {
+    const guests = parseInt(document.getElementById('guestSlider').value);
+    const price = parseInt(document.getElementById('priceSlider').value);
+    const revenue = guests * price;
+    const commission = revenue * 0.1;
+
+    document.getElementById('guestCount').textContent = guests;
+    document.getElementById('avgPrice').textContent = price.toLocaleString();
+    document.getElementById('r-guests').textContent = guests + ' people';
+    document.getElementById('r-revenue').textContent = '฿' + revenue.toLocaleString();
+    document.getElementById('r-commission').textContent = '฿' + commission.toLocaleString();
+  }
+
+  updateCalc();
+</script>
+</body>
+</html>
